@@ -1,0 +1,71 @@
+
+#########################
+# AUTH & USER CRUD
+#########################
+
+# Signup
+curl -X POST http://localhost:3000/api/users/register -H "Content-Type: application/json" -d '{"email":"test@example.com","password":"123456"}'
+
+# Login -> returns JWT
+curl -X POST http://localhost:3000/api/users/login -H "Content-Type: application/json" -d '{"email":"test@example.com","password":"123456"}'
+
+# Get all users (admin)
+curl -X GET http://localhost:3000/api/users -H "Authorization: Bearer YOUR_JWT"
+
+# Update user
+curl -X PUT http://localhost:3000/api/users/1 -H "Authorization: Bearer YOUR_JWT" -H "Content-Type: application/json" -d '{"email":"updated@example.com"}'
+
+# Delete user
+curl -X DELETE http://localhost:3000/api/users/1 -H "Authorization: Bearer YOUR_JWT"
+
+
+#########################
+# CATEGORY CRUD
+#########################
+
+# Create category
+curl -X POST http://localhost:3000/api/categories -H "Authorization: Bearer YOUR_JWT" -H "Content-Type: application/json" -d '{"name":"Electronics"}'
+
+# Get categories
+curl -X GET http://localhost:3000/api/categories -H "Authorization: Bearer YOUR_JWT"
+
+# Update category
+curl -X PUT http://localhost:3000/api/categories/1 -H "Authorization: Bearer YOUR_JWT" -H "Content-Type: application/json" -d '{"name":"Mobiles"}'
+
+# Delete category
+curl -X DELETE http://localhost:3000/api/categories/1 -H "Authorization: Bearer YOUR_JWT"
+
+
+#########################
+# PRODUCT CRUD
+#########################
+
+# Create product
+curl -X POST http://localhost:3000/api/products -H "Authorization: Bearer YOUR_JWT" -H "Content-Type: application/json" -d '{"name":"iPhone","price":80000,"categoryId":1}'
+
+# List products (pagination + search + sorting)
+curl -X GET "http://localhost:3000/api/products?page=1&limit=10&sort=price&order=asc&search=phone" -H "Authorization: Bearer YOUR_JWT"
+
+# Update product
+curl -X PUT http://localhost:3000/api/products/1 -H "Authorization: Bearer YOUR_JWT" -H "Content-Type: application/json" -d '{"price":90000}'
+
+# Delete product
+curl -X DELETE http://localhost:3000/api/products/1 -H "Authorization: Bearer YOUR_JWT"
+
+
+#########################
+# BULK UPLOAD
+#########################
+
+curl -X POST http://localhost:3000/api/products/bulk-upload -H "Authorization: Bearer YOUR_JWT" -F "file=@products.csv"
+
+
+#########################
+# REPORT DOWNLOAD
+#########################
+
+# CSV Download
+curl -X GET http://localhost:3000/api/products/export/csv -H "Authorization: Bearer YOUR_JWT" -o products.csv
+
+# Excel Download
+curl -X GET http://localhost:3000/api/products/export/xlsx -H "Authorization: Bearer YOUR_JWT" -o products.xlsx
